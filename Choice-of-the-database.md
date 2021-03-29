@@ -1,0 +1,6 @@
+Question: go to SQL or noSQL?
+Requirements for the db:
+1) parameters of each task are schemaless
+2) each task has an owner or tenant. So this field must be indexable
+3) task table (or document) must have temporal fields. The idea is to have two temporal fields: startTime which is an exact date and time when the task should be executed; the second field is duration required for the task to warm up. Hence the database must be able to execute select queries of type "WHERE startTime - warmUpDuration >= now".
+4) the DB must provide a lock mechanism for the following use case. Get all tasks ready for execution, then change their status from "SCHEDULED" to "RUNNING". It's a very important step as changing the status will prevent other instances from fetching and executing this task. So before set the status to "RUNNING" the service needs to make sure that first it has not been done by other instance; second that nothing can change the status between such verification and changing status (lock) and third - throw exception if the status has been set by someone else. So this is a brief description of what kind of atomicity and lock mechanism I am looking for.
