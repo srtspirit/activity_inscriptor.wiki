@@ -6,7 +6,10 @@ Requirements for the db:
 4) the DB must provide a lock mechanism for the following use case. Get all tasks ready for execution, then change their status from "SCHEDULED" to "RUNNING". It's a very important step as changing the status will prevent other instances from fetching and executing this task. So before set the status to "RUNNING" the service needs to make sure that first it has not been done by other instance; second that nothing can change the status between such verification and changing status (lock) and third - throw exception if the status has been set by someone else. So this is a brief description of what kind of atomicity and lock mechanism I am looking for.
 
 DBMS to consider:
-* MongoDB - fails the third point. It has no duration type. This can be work around by storing warmUpDuration in milliseconds as long. But no zoned times unfortunately.
-* Postres - good for all conditions. Even for the first one yet it's a SQL database. It has special json/bson data type.
+* all databases fail at the third condition as none keeps time zones. For example postgres tracks only offset which is not enough.
+* Postgres - good for all conditions (except of the 3rd). Although it has interval data type we would have to fetch data and do calculations in java because of the time zones. Even for the first one yet it's a SQL database. It has special json/bson data type.
+* MongoDb - good for all conditions (except of the 3rd). It doesn't have interval data type but in can be worked around using long and store milliseconds there as duration.
 
 The requirements are not big I think the database should be chosen based on the performance impact. Lesser size, lesser cpu consumption etc. Off course with the requirements meet.
+
+The choice is MongoDb.
