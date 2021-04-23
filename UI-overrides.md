@@ -16,3 +16,4 @@ The time is written in a `<span class="class_time full-width">14:00 - 15:00</spa
 We can use jquery to find this info and send to our endpoint. A response might contain an id of the created task. So that user can use this id to find the task's status.
 Here is example of the response from the fiilApp:
 `{"error":false,"message":"Vous vous \u00eates inscrit \u00e0 la plage horaire avec succ\u00e8s.","code":0,"result":{"html":"","count":"20","status":"A","class_duration":"1","class_count":"1","confirmed_count":"2","class_history_id":3629810,"show_success_finish_freetrial_tutorial":false},"book_status":"A"}`
+The important fields are: error, code, message. Use message to display task id.
