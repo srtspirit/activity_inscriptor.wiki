@@ -17,3 +17,4 @@ We can use jquery to find this info and send to our endpoint. A response might c
 Here is example of the response from the fiilApp:
 `{"error":false,"message":"Vous vous \u00eates inscrit \u00e0 la plage horaire avec succ\u00e8s.","code":0,"result":{"html":"","count":"20","status":"A","class_duration":"1","class_count":"1","confirmed_count":"2","class_history_id":3629810,"show_success_finish_freetrial_tutorial":false},"book_status":"A"}`
 The important fields are: error, code, message. Use message to display task id.
+7) POST ajax/userdata/myschedule and POST home/dashboard. After a successful confirmation two requests are executed in order to update the agenda and the dashboard. No need to interfere but it's better to prevent unnecessary ajax requests as they cause CORS issue.
