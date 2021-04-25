@@ -1,7 +1,7 @@
 A good out of box disclaimer might be their alert popup. The one which shows up when you enter bad credentials.
 In order to create such alert we need to use classes: 
 * alert:
-alert-danger: these two create color theme
+* alert-danger: these two create color theme
 alert-dismissible: dunno. According to the name it creates an alert which we are able to hide but we can close alerts even without this class
 fade in: two classes give an effect of vanishing when you close the popup
 flash_message: make the popup appear with the position "fixed" and disappear after 6 seconds with slide up animation.
