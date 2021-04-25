@@ -33,7 +33,7 @@ $(document).ready(function() {
 		$('.flash_message').slideUp(2000, function() { });
 	}`
 
-We can make our disclaimer as flash_message but it disappears and a user might need time to read and understand. Moreover we need to make sure that the aforementioned js is present of the page where we place the popup.
+1. We can make our disclaimer as flash_message but it disappears and a user might need time to read and understand. Moreover we need to make sure that the aforementioned js is present of the page where we place the popup.
 
 The other option is to remove the "flash-message" class. In that case it will not disappear however because of the default styling it will put as block element hence the content of the page will jump up when you close the popup (bad practice). Moreover because of the margin-down 20px it draws some artefacts below the popup.
  
