@@ -2,7 +2,7 @@ In this page we describe which elements should be replaced on which page.
 
 The general case is we accept a request from a user. Forward it to the fliipapp. In order to do that we take url - part without domain, headers, bosy and send it to the fliipapp. Then we return the response to the user. It's a general use case. But each of the use cases requires a special additional treatment. In case if we need to replace some elements, links etc. Below described the use cases and what needs to be done.
 
-All pages: insert a disclamer saying that this is a fake page. disable all anchors and buttons leading to anywhere we don't need to. Such buttons might have attribute onclick = document.localtion=.... But it's a simpleton's way. They might be well hidden. Also each page should be striped from unnesseary ajax requests. They go to fliipapp and cause CORS error giving away the original header "localhost". It might be considered suspisious.
+All pages: insert a **disclamer** saying that this is a fake page. disable all **anchors and buttons** leading to anywhere we don't need to. Such buttons might have attribute onclick = document.localtion=.... But it's a simpleton's way. They might be well hidden. Also each page should be striped from unnesseary **ajax** requests. They go to fliipapp and cause CORS error giving away the original header "localhost". It might be considered suspicious.
 
 pages in order of how user opens them
 Describing user journey:
