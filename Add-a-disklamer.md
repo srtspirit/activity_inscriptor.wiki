@@ -17,8 +17,9 @@ Example of the code:
     </div>`
 
 the flash_message disappears because of the presence a js on the page:
+
 `
-(document).ready(function() {
+$(document).ready(function() {
 		setTimeout(function() {
                 slide_out();
             },
