@@ -15,3 +15,25 @@ Example of the code:
         <ul>
         Veuillez valider le courriel ou le mot de passe que vous venez de soumettre        </ul>
     </div>`
+
+the flash_message disappears because of the presence a js on the page:
+`$(document).ready(function() {
+		setTimeout(function() {
+                slide_out();
+            },
+            6000
+        );
+		$('.flash_message .close').click(function(e) {
+			$('.flash_message').slideUp('slow', function() { });
+		});
+	});
+	
+	function slide_out() {
+		$('.flash_message').slideUp(2000, function() { });
+	}`
+
+We can make our disclaimer as flash_message but it disappears and a user might need time to read and understand. Moreover we need to make sure that the aforementioned js is present of the page where we place the popup.
+
+The other option is to remove the "flash-message" class. In that case it will not disappear however because of the default styling it will put as block element hence the content of the page will jump up when you close the popup (bad practice). Moreover because of the margin-down 20px it draws some artefacts below the popup.
+ 
+Third option is to place with our own styles. I would prefer to place it on the bottom of the browser window (window but not the page). And make in a way that i doesn't touch the content when we close it. The same way as cookie alert appears But it will require attaching new style sheets to the page.
