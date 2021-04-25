@@ -13,3 +13,5 @@ II Page address: www.foo/bar/car
 there are also protocol relative urls. //www.somesite.com/foo/bar. They look like absolute as provide server's address but they will work with both protocols: http and https.
 
 I tried using <base url> with jquery ajax and found out that trailing slashes are mandatory in base href. Without them jquery ajax will ignore the last part of the path. For ex instead of foo/bar/car it will take only foo/bar.
+
+https://www.w3schools.com/tags/tag_base.asp
