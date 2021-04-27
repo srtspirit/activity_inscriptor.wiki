@@ -1,4 +1,4 @@
-tag <base href="">
+tag `<base href="">`
 It's a base href for all relative paths on the page. Example:
 
 I Page address: www.foo/bar/car
