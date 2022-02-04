@@ -8,6 +8,7 @@ if you get a error response with code "1" and message saying that you need to ch
 {"error":true,"message":"Votre abonnement ne vous donne pas acc\u00e8s \u00e0 cette plage horaire.","code":1,"result":[],"dialog_message":"<b>Le ou les contrats que vous avez pr\u00e9sentement ne donnent pas acc\u00e8s \u00e0 cette plage horaire.<\/b> Veuillez s\u00e9lectionner l'abonnement requis afin de compl\u00e9ter votre inscription."}
 `
 you need to send another request:
+`
 :authority: longueuil.fliipapp.com
 :method: POST
 :path: /ajax/userdata/register_user_steps
@@ -28,6 +29,7 @@ sec-fetch-mode: cors
 sec-fetch-site: same-origin
 user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36
 x-requested-with: XMLHttpRequest
+`
 It has the body url encoded:
 class_id=423774&class_date=2022-02-05&message=%3Cb%3ELe+ou+les+contrats+que+vous+avez+pr%C3%A9sentement+ne+donnent+pas+acc%C3%A8s+%C3%A0+cette+plage+horaire.%3C%2Fb%3E+Veuillez+s%C3%A9lectionner+l'abonnement+requis+afin+de+compl%C3%A9ter+votre+inscription.
 which represents the same class id with dates and error message received in the previous request
